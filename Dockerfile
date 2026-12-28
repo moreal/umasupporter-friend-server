@@ -1,15 +1,15 @@
-FROM python:3.10-buster as builder
+FROM python:3.12-bookworm as builder
 
-ENV POETRY_VERSION=1.1.13
+ENV POETRY_VERSION=2.4.3
 RUN python3 -m pip install poetry==$POETRY_VERSION
 
 WORKDIR /app
 
 COPY poetry.lock pyproject.toml ./
 RUN poetry config virtualenvs.in-project true --local
-RUN poetry install --no-dev
+RUN poetry install --only main --no-root
 
-FROM python:3.10-buster as runtime
+FROM python:3.12-bookworm as runtime
 
 WORKDIR /app
 
